@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Дерматоскопия</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Дерматоскопия</h1>
+    <input type="file" id="file" accept=".jpg,.jpeg,.png">
+    <button id="upload">Загрузить</button>
+    <p>
+        <button id="prev">Назад</button>
+        <span id="counter"></span>
+        <button id="next">Далее</button>
+        <button id="process">Бинаризация Оцу</button>
+    </p>
+    <div>
+        <p>Оригинал</p>
+        <img id="original" alt="Оригинал">
+    </div>
+    <div>
+        <p>Оцу</p>
+        <img id="result" alt="Бинаризация">
+    </div>
+</body>
+</html>
