@@ -12,7 +12,7 @@ function show() {
         get('counter').textContent = '0 / 0';
         return;
     }
-    get('original').src = `/api/images/${encodeURIComponent(images[index].id)}`;
+    get('original').src = `/api/images/${encodeURIComponent(images[index].name)}`;
     get('result').removeAttribute('src');
     get('counter').textContent = `${index + 1} / ${images.length}`;
 }
@@ -33,7 +33,7 @@ function nextImage() {
 
 function processImage() {
     if (images.length > 0) {
-        get('result').src = `/api/process/${encodeURIComponent(images[index].id)}`;
+        get('result').src = `/api/process/${encodeURIComponent(images[index].name)}`;
     }
 }
 

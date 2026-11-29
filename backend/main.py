@@ -25,25 +25,25 @@ files = get_files()
 def list_images():
     result = []
     for p in files:
-        result.append({"id": p.name, "name": p.name})
+        result.append({"name": p.name})
     return result
 
 
-def find_image(image_id: str):
+def find_image(image_name: str):
     for p in files:
-        if p.name == image_id:
+        if p.name == image_name:
             return p
     raise HTTPException(status_code=404, detail="Image not found")
 
 
-@app.get("/api/images/{image_id}")
-def get_image(image_id: str):
-    return FileResponse(find_image(image_id))
+@app.get("/api/images/{image_name}")
+def get_image(image_name: str):
+    return FileResponse(find_image(image_name))
 
 
-@app.get("/api/process/{image_id}")
-def process(image_id: str):
-    image = cv2.imread(str(find_image(image_id)), cv2.IMREAD_GRAYSCALE)
+@app.get("/api/process/{image_name}")
+def process(image_name: str):
+    image = cv2.imread(str(find_image(image_name)), cv2.IMREAD_GRAYSCALE)
     _, binary = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     _, png = cv2.imencode(".png", binary)
     return Response(png.tobytes(), media_type="image/png")
